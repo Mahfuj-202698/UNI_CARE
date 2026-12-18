@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Faculty Dashboard | UniCare</title>
+
+    <link rel="stylesheet" href="CSS/faculty_dashboard.css">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="assets/images/aiub-logo.png" alt="AIUB Logo">
+            <span>UniCare</span>
+        </div>
+
+        <div class="faculty-info">
+            <span id="facultyWelcome">Welcome, Faculty</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+    </header>
+
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h3>Faculty Panel</h3>
+
+            <a href="#dashboard" class="active">Dashboard</a>
+
+            <a href="#complaints">All Complaints</a>
+
+            <a href="#pending">Pending Complaints</a>
+
+            <a href="#profile">My Profile</a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <h1>Faculty Dashboard</h1>
+
+                <p>Manage and review student complaints.</p>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <section class="stats-container">
+
+                <div class="stat-card blue">
+                    <h3>Total Complaints</h3>
+                    <h1 id="totalComplaints">4</h1>
+                </div>
+
+                <div class="stat-card orange">
+                    <h3>Pending Complaints</h3>
+                    <h1 id="pendingComplaints">2</h1>
+                </div>
+
+                <div class="stat-card green">
+                    <h3>Resolved Complaints</h3>
+                    <h1 id="resolvedComplaints">2</h1>
+                </div>
+
+            </section>
+
+
+            <!-- All Complaints -->
+            <section class="content-card" id="complaints">
+
+                <h2>All Student Complaints</h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Student ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="complaintTable">
+
+                            <tr>
+                                <td>UC001</td>
+                                <td>23-12345-1</td>
+                                <td>Classroom Projector Issue</td>
+                                <td>Classroom</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="Pending" selected>Pending</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>UC002</td>
+                                <td>23-12346-2</td>
+                                <td>Course Registration Issue</td>
+                                <td>Academic</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="Pending">Pending</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved" selected>Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>UC003</td>
+                                <td>23-12347-3</td>
+                                <td>Internet Connection Problem</td>
+                                <td>IT Support</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="Pending" selected>Pending</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>UC004</td>
+                                <td>23-12348-4</td>
+                                <td>Class Schedule Problem</td>
+                                <td>Academic</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="Pending">Pending</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved" selected>Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="statusMessage"></p>
+
+            </section>
+
+
+            <!-- Pending Complaints -->
+            <section class="content-card" id="pending">
+
+                <h2>How to Manage Complaints?</h2>
+
+                <p>
+                    Review each complaint carefully and update its
+                    status according to the progress of the issue.
+                </p>
+
+                <ul>
+                    <li>Pending: Complaint is waiting for review.</li>
+                    <li>In Progress: Complaint is being handled.</li>
+                    <li>Resolved: Complaint has been resolved.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- Profile -->
+            <section class="content-card" id="profile">
+
+                <h2>Faculty Profile</h2>
+
+                <p>
+                    <strong>University Email:</strong>
+                    <span id="facultyEmail"></span>
+                </p>
+
+                <p>
+                    <strong>Account Type:</strong> Faculty
+                </p>
+
+                <p>
+                    <strong>University:</strong> AIUB
+                </p>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+
+                <p>
+                    © 2026 UniCare | University Complaint Management System
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="javascript/faculty_dashboard.js"></script>
+
+</body>
+</html>

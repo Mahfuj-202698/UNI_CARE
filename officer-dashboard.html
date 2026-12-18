@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Officer Dashboard | UniCare</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/officer_dashboard.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="assets/images/aiub-logo.png" alt="UniCare Logo">
+            <span>UniCare</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#" id="logoutBtn">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>Officer Panel</h2>
+
+            <ul>
+                <li><a href="#dashboard" class="active">Dashboard</a></li>
+                <li><a href="#complaints">All Complaints</a></li>
+                <li><a href="#newComplaints">New Complaints</a></li>
+                <li><a href="#resolvedComplaints">Resolved Complaints</a></li>
+                <li><a href="#profile">My Profile</a></li>
+            </ul>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Dashboard Overview -->
+            <section id="dashboard">
+
+                <h1>Complaint Officer Dashboard</h1>
+
+                <p class="welcome-text">
+                    Welcome, <span id="officerWelcome">Officer</span>
+                </p>
+
+
+                <!-- Statistics Cards -->
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <h3>Total Complaints</h3>
+                        <p id="totalComplaints">4</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>New Complaints</h3>
+                        <p id="newCount">2</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>In Progress</h3>
+                        <p id="progressCount">1</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Resolved</h3>
+                        <p id="resolvedCount">1</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Complaint Table -->
+            <section id="complaints" class="complaint-section">
+
+                <h2>All Complaints</h2>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Student ID</th>
+                                <th>Category</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="complaintTable">
+
+                            <tr data-status="New">
+                                <td>UC001</td>
+                                <td>23-12345-1</td>
+                                <td>Academic</td>
+                                <td>Exam Schedule Issue</td>
+                                <td>18 Nov 2026</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="New" selected>New</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr data-status="New">
+                                <td>UC002</td>
+                                <td>24-23456-2</td>
+                                <td>Infrastructure</td>
+                                <td>Classroom AC Problem</td>
+                                <td>18 Nov 2026</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="New" selected>New</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr data-status="In Progress">
+                                <td>UC003</td>
+                                <td>22-34567-3</td>
+                                <td>IT Support</td>
+                                <td>Wi-Fi Connection Issue</td>
+                                <td>17 Nov 2026</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="New">New</option>
+                                        <option value="In Progress" selected>In Progress</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                            <tr data-status="Resolved">
+                                <td>UC004</td>
+                                <td>23-45678-1</td>
+                                <td>Administrative</td>
+                                <td>ID Card Issue</td>
+                                <td>16 Nov 2026</td>
+                                <td>
+                                    <select class="status-select">
+                                        <option value="New">New</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Resolved" selected>Resolved</option>
+                                    </select>
+                                </td>
+                            </tr>
+
+                        </tbody> 
+
+                    </table>
+
+                </div>
+
+                <p id="statusMessage"></p>
+
+            </section>
+
+
+            <!-- New Complaints -->
+            <section id="newComplaints" class="info-section">
+
+                <h2>New Complaints</h2>
+
+                <p>
+                    Review complaints that have not yet been processed.
+                    You can change their status from the All Complaints section.
+                </p>
+
+            </section>
+
+
+            <!-- Resolved Complaints -->
+            <section id="resolvedComplaints" class="info-section">
+
+                <h2>Resolved Complaints</h2>
+
+                <p>
+                    Complaints marked as Resolved will be included in this category.
+                </p>
+
+            </section>
+
+
+            <!-- Profile -->
+            <section id="profile" class="info-section">
+
+                <h2>My Profile</h2>
+
+                <div class="profile-card">
+
+                    <p><strong>Role:</strong> Complaint Officer</p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <span id="officerEmail">officer@aiub.edu</span>
+                    </p>
+
+                    <p><strong>Department:</strong> Complaint Management</p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="javascript/officer_dashboard.js"></script>
+
+</body>
+
+</html>
