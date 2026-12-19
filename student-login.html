@@ -48,7 +48,7 @@
             <p>Login to your UniCare account</p>
 
 
-            <form id="loginForm" novalidate>
+             <form id="loginForm" action="student_login_validation.php" method="POST" novalidate></form>
 
                 <!-- Student ID -->
                 <div class="form-group">
@@ -58,6 +58,7 @@
                     <input
                         type="text"
                         id="studentId"
+                        name="student_id"
                         placeholder="Enter your student ID"
                     >
 
@@ -74,6 +75,7 @@
                     <input
                         type="password"
                         id="password"
+                        name="password"
                         placeholder="Enter your password"
                     >
 
@@ -110,7 +112,7 @@
 
 
     <!-- JavaScript -->
-    <script src="javascript/SL_validation.js"></script>
+    <!-- <script src="javascript/SL_validation.js"></script> -->
 
 </body>
 
