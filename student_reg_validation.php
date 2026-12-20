@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/config/db.php";
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -39,7 +40,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errors[] = "Password and Confirm Password do not match.";
     }
 
+    // check duplicate Student ID / Email
+if (count($errors) == 0) {
+        $check = $conn->prepare("SELECT id FROM students WHERE student_id = ? OR email = ? LIMIT 1");
+        $check->bind_param("ss", $student_id, $email);
+        $check->execute();
+        $check->store_result();
+
+        if ($check->num_rows > 0) {
+            $errors[] = "Student ID or Email is already registered.";
+        }
+        $check->close();
+    }
+
     if (count($errors) == 0) {
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $conn->prepare(
+            "INSERT INTO students (fullname, student_id, email, department, password) VALUES (?, ?, ?, ?, ?)"
+        );
+        $stmt->bind_param("sssss", $fullname, $student_id, $email, $department, $password_hash);
+
+        if ($stmt->execute()) {
+            $stmt->close();
+            $conn->close();
         header(
             "Location: student_reg_success.php?name=" .
             urlencode($fullname) .
@@ -51,6 +75,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             urlencode($department)
         );
         exit();
+        }
+        else {
+            $errors[] = "Could not save registration. Please try again.";
+            $stmt->close();
+        }
     }
 }
 ?>

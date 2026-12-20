@@ -1,6 +1,6 @@
 <?php
 $name       = $_GET["name"] ?? "";
-$student_id = $_GET["id"] ?? "";
+$student_id = $_GET["student_id"] ?? "";
 $email      = $_GET["email"] ?? "";
 $department = $_GET["dept"] ?? "";
 
