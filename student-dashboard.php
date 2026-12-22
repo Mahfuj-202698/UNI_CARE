@@ -1,4 +1,11 @@
+<?php
+session_start();
 
+if (!isset($_SESSION["username"]) || ($_SESSION["role"] ?? "") !== "student") {
+    header("Location: student-login.html");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,8 +30,8 @@
         </div>
 
         <div class="student-info">
-            <span id="studentWelcome">Welcome, Student</span>
-            <button class="logout-btn" onclick="logout()">Logout</button>
+           <span id="studentWelcome">Welcome, <?php echo htmlspecialchars($_SESSION["username"]); ?></span>
+           <a href="logout.php" class="logout-btn">Logout</a>
         </div>
 
     </header>
@@ -212,9 +219,11 @@
                 <h2>My Profile</h2>
 
                 <p><strong>Student ID:</strong>
-                    <span id="profileStudentId"></span>
-                </p>
-
+                    <span id="profileStudentId"><?php echo htmlspecialchars($_SESSION["student_id"] ?? ""); ?></span>
+                </p>>
+                <?php if (!empty($_SESSION["department"])): ?>
+                <p><strong>Department:</strong> <?php echo htmlspecialchars($_SESSION["department"]); ?></p>
+                <?php endif; ?>
                 <p><strong>Account Type:</strong> Student</p>
 
                 <p><strong>University:</strong> AIUB</p>

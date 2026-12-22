@@ -1,4 +1,6 @@
 <?php
+session_start();
+require_once __DIR__ . "/config/db.php";
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -16,9 +18,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (count($errors) == 0) {
-        
-        header("Location: student-dashboard.html?id=" . urlencode($student_id));
-        exit();
+        $stmt = $conn->prepare(
+            "SELECT id, fullname, student_id, department, password FROM students WHERE student_id = ? LIMIT 1"
+        );
+        $stmt->bind_param("s", $student_id);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($user && password_verify($password, $user["password"])) {
+            session_regenerate_id(true);
+            $_SESSION["user_id"]    = $user["id"];
+            $_SESSION["username"]   = $user["fullname"];
+            $_SESSION["student_id"] = $user["student_id"];
+            $_SESSION["department"] = $user["department"];
+            $_SESSION["role"]       = "student";
+
+            header("Location: student-dashboard.php");
+            exit();
+        } else {
+            $errors[] = "Invalid Student ID or password.";
+        }
     }
 }
 ?>
