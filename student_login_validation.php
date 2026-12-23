@@ -34,6 +34,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION["department"] = $user["department"];
             $_SESSION["role"]       = "student";
 
+            // Student cookie set (1 hour)
+            $cookieExpiry = time() + 3600;
+            setcookie("student_name", $user["fullname"], $cookieExpiry, "/");
+            setcookie("student_id", $user["student_id"], $cookieExpiry, "/");
+            setcookie("student_role", "student", $cookieExpiry, "/");
+        
             header("Location: student-dashboard.php");
             exit();
         } else {
@@ -41,6 +47,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 }
+
+// Direct GET/refresh guard
+else {
+    $errors[] = "Please submit the login form first.";
+}
+
 ?>
 
 <!DOCTYPE html>

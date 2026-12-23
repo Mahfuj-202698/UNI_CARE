@@ -5,6 +5,10 @@ if (!isset($_SESSION["username"]) || ($_SESSION["role"] ?? "") !== "student") {
     header("Location: student-login.html");
     exit();
 }
+// Read Student cookies (fallback to session if cookie is missing)
+$studentName = $_COOKIE["student_name"] ?? $_SESSION["username"];
+$studentId   = $_COOKIE["student_id"] ?? ($_SESSION["student_id"] ?? "");
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
