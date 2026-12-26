@@ -43,11 +43,11 @@ function logout() {
 
 // Initial Complaint Statistics
 
-let total = 3;
-let pending = 2;
-let resolved = 1;
+let total = document.querySelectorAll("#complaintTable tr").length;
+let pending = document.querySelectorAll("#complaintTable .status.pending").length;
+let resolved = document.querySelectorAll("#complaintTable .status.resolved").length;
 
-let complaintNumber = 4;
+let complaintNumber = total + 1;
 
 
 // Complaint Submission
@@ -127,6 +127,7 @@ complaintForm.addEventListener("submit", function(event) {
     total++;
     pending++;
     complaintNumber++;
+
 
     document.getElementById("totalComplaints").textContent = total;
 
